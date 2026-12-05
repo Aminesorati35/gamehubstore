@@ -9,57 +9,75 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 
 export const games = [
-  {
-  id: "steal-an-egg-rewards",
-  title: "STEAL AN EGG REWARDS",
-  shortName: "Steal An Egg Rewards",
+//   {
+//   id: "steal-an-egg-rewards",
+//   title: "STEAL AN EGG REWARDS",
+//   shortName: "Steal An Egg Rewards",
 
-  // developer: "Roblox",
+//   // developer: "Roblox",
 
-  rating: 4.8,
-  downloads: "1M+",
-  size: "250 MB",
-  version: "1.0.0",
-  age: "+9",
+//   rating: 4.8,
+//   downloads: "1M+",
+//   size: "250 MB",
+//   version: "1.0.0",
+//   age: "+9",
 
-  type: "rewards",
-  category: "Rewards",
+//   type: "rewards",
+//   category: "Rewards",
 
-  // gameplay: "https://www.roblox.com/",
+//   // gameplay: "https://www.roblox.com/",
 
+//   // 🔒 KEEP LOCKER (EDIT IF NEEDED)
+//   downloadUrl: "https://stealanegg3.blogspot.com",
+//   // downloadUrl: "https://gamedrop.store/cl/i/rn4dlg",
+//   lockerId: "d2od5o",
+
+//   // 🖼️ HERO IMAGE
+//   heroImage:
+//     "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuxPQ6gV9opjfygoatS6GUmIxGM93d1WYvekRPOGlb_XPXNmHG_tlh9tB7&s=10",
+// },
+//   {
+//   id: "murder-mystery-2-rewards",
+//   title: "MURDER MYSTERY 2 REWARDS",
+//   shortName: "Murder Mystery 2 Rewards",
+
+//   // developer: "Nikilis",
+
+//   rating: 4.8,
+//   downloads: "1M+",
+//   size: "250 MB",
+//   version: "1.0.0",
+//   age: "+9",
+
+//   type: "rewards",
+//   category: "Rewards",
+
+
+//   // 🔒 KEEP LOCKER (EDIT IF NEEDED)
+//   downloadUrl: "https://murder234.blogspot.com/",
+//   //downloadUrl: "https://gamedrop.store/cl/i/rn4dlg",
+//   lockerId: "d2od5o",
+
+//   heroImage:
+//     "https://static.wikia.nocookie.net/murdermystery/images/3/30/MM2logo.png/revision/latest?cb=20141230012338",
+// },
+{
+  id: "rayman-legends-retold-mobile",
+  title: "RAYMAN LEGENDS RETOLD MOBILE",
+  shortName: "Rayman Legends Retold Mobile",
+  // developer: "Ubisoft",
+  rating: 4.8, // placeholder
+  downloads: "1M+", // placeholder
+  size: "2 GB", // placeholder
+  version: "1.0.0", // placeholder
+  age: "+7", // placeholder
+  category: "Action / Platformer / Adventure",
+  // gameplay: "",
   // 🔒 KEEP LOCKER (EDIT IF NEEDED)
-  downloadUrl: "https://stealanegg3.blogspot.com",
-  // downloadUrl: "https://gamedrop.store/cl/i/rn4dlg",
-  lockerId: "d2od5o",
-
+  downloadUrl: "https://gamedrop.store/cl/i/9v2g6l",
+  lockerId: "9v2g6l",
   // 🖼️ HERO IMAGE
-  heroImage:
-    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuxPQ6gV9opjfygoatS6GUmIxGM93d1WYvekRPOGlb_XPXNmHG_tlh9tB7&s=10",
-},
-  {
-  id: "murder-mystery-2-rewards",
-  title: "MURDER MYSTERY 2 REWARDS",
-  shortName: "Murder Mystery 2 Rewards",
-
-  // developer: "Nikilis",
-
-  rating: 4.8,
-  downloads: "1M+",
-  size: "250 MB",
-  version: "1.0.0",
-  age: "+9",
-
-  type: "rewards",
-  category: "Rewards",
-
-
-  // 🔒 KEEP LOCKER (EDIT IF NEEDED)
-  downloadUrl: "https://murder234.blogspot.com/",
-  //downloadUrl: "https://gamedrop.store/cl/i/rn4dlg",
-  lockerId: "d2od5o",
-
-  heroImage:
-    "https://static.wikia.nocookie.net/murdermystery/images/3/30/MM2logo.png/revision/latest?cb=20141230012338",
+  heroImage: "https://i.postimg.cc/9MzmGnCd/capsule-616x353.jpg",
 },
 {
   id: "gta-vi-beta",
@@ -86,24 +104,6 @@ export const games = [
   // 🖼️ HERO IMAGE
   heroImage:
     "https://www.rockstargames.com/VI/_next/static/media/poster_full.0az_iud2g3y4j.jpg?akim=1&imdensity=1&imwidth=3840",
-},
-{
-  id: "just-volleyball-mobile",
-  title: "JUST VOLLEYBALL MOBILE",
-  shortName: "Just Volleyball Mobile",
-  // developer: "",
-  rating: 4.8, // placeholder
-  downloads: "1M+", // placeholder
-  size: "850 MB", // placeholder
-  version: "1.0.0", // placeholder
-  age: "+3", // placeholder
-  category: "Sports / Volleyball",
-  // gameplay: "",
-  // 🔒 KEEP LOCKER (EDIT IF NEEDED)
-  downloadUrl: "https://gamedrop.store/cl/i/5n7jew",
-  lockerId: "5n7jew",
-  // 🖼️ HERO IMAGE
-  heroImage: "/images/games/Just_Volleyball_cover.jpg",
 },
 {
   id: "efootball-2027-offline",
