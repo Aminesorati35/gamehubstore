@@ -62,6 +62,24 @@ export const games = [
 //     "https://static.wikia.nocookie.net/murdermystery/images/3/30/MM2logo.png/revision/latest?cb=20141230012338",
 // },
 {
+  id: "drunken-goddess-reflux-mobile",
+  title: "DRUNKEN GODDESS REFLUX MOBILE",
+  shortName: "Drunken Goddess Reflux",
+  // developer: "",
+  rating: 4.8, // placeholder
+  downloads: "100K+", // placeholder
+  size: "1 GB", // placeholder
+  version: "1.0.0", // placeholder
+  age: "+18", // placeholder
+  category: "Anime",
+  // gameplay: "",
+  // 🔒 KEEP LOCKER (EDIT IF NEEDED)
+  downloadUrl: "https://gamedrop.store/cl/i/j74kpk",
+  lockerId: "j74kpk",
+  // 🖼️ HERO IMAGE
+  heroImage: "https://shorturl.at/VxTPc",
+},
+{
   id: "rayman-legends-retold-mobile",
   title: "RAYMAN LEGENDS RETOLD MOBILE",
   shortName: "Rayman Legends Retold Mobile",
