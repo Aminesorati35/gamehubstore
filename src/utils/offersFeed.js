@@ -76,7 +76,10 @@ export async function fetchOgadsOffers() {
 
   return rawOffers.map((offer, index) => ({
     id: String(
-      offer.id || offer.offer_id || index
+      offer.id ||
+      offer.offerid ||
+      offer.offer_id ||
+      index
     ),
 
     name:
@@ -96,6 +99,8 @@ export async function fetchOgadsOffers() {
       offer.icon ||
       offer.thumbnail ||
       offer.image_url ||
+      offer.picture ||
+      offer.wide_image ||
       "",
 
     url:
