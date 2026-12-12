@@ -2,6 +2,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X, CheckCircle2 } from "lucide-react";
+import { lockModalScroll } from "../utils/modalScrollLock";
 
 export default function DownloadLoadingModal({
   isOpen,
@@ -12,6 +13,11 @@ export default function DownloadLoadingModal({
 }) {
   const [progress, setProgress] = useState(0);
   const completedRef = useRef(false);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    return lockModalScroll();
+  }, [isOpen]);
   
 
   useEffect(() => {

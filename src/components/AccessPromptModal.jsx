@@ -1,6 +1,7 @@
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { lockModalScroll } from "../utils/modalScrollLock";
 import {
   ShieldCheck,
   X,
@@ -18,6 +19,11 @@ export default function AccessPromptModal({
   onConfirm,
 }) {
   const [opening, setOpening] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    return lockModalScroll();
+  }, [isOpen]);
 
   const selectedItem = item || game;
 

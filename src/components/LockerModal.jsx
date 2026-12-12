@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { lockModalScroll } from "../utils/modalScrollLock";
 
 export default function LockerModal({
   phase = "closed", // "closed" | "prefetch" | "visible"
@@ -16,6 +17,11 @@ export default function LockerModal({
   }, [lockerBaseUrl, lockerId, lockerUrlOverride]);
 
   const [iframeLoaded, setIframeLoaded] = useState(false);
+
+  useEffect(() => {
+    if (phase === "closed") return undefined;
+    return lockModalScroll();
+  }, [phase]);
 
   useEffect(() => {
     if (phase === "closed") {

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { CheckCircle, Loader2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { lockModalScroll } from "../utils/modalScrollLock";
 
 const normalizeGameplayEmbedUrl = (url) => {
   if (!url) return "";
@@ -43,6 +44,11 @@ const LoadingModal = ({
   const finishTimeoutRef = useRef(null);
 
   const isScript = type === "scripts";
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    return lockModalScroll();
+  }, [isOpen]);
 
   const steps = isScript
     ? [
@@ -121,6 +127,7 @@ const LoadingModal = ({
       }
     };
   }, [isOpen, onComplete, requireAcknowledge, stepDelayMs, steps.length]);
+  
 
   if (!isOpen) return null;
 

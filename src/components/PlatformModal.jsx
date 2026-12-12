@@ -1,6 +1,7 @@
 
-import React from "react";
+import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { lockModalScroll } from "../utils/modalScrollLock";
 import {
   Smartphone,
   Apple,
@@ -41,6 +42,11 @@ export default function PlatformModal({
   const visible = platforms.filter(
     (platform) => !platform.scriptOnly || showPcOption
   );
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    return lockModalScroll();
+  }, [isOpen]);
 
   return (
     <AnimatePresence>

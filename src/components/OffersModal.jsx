@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Gift, X } from "lucide-react";
 import { fetchOffers } from "../utils/offersFeed";
+import { lockModalScroll } from "../utils/modalScrollLock";
 
 function OfferIcon({ offer }) {
   const [failed, setFailed] = useState(false);
@@ -33,6 +34,11 @@ export default function OffersModal({ isOpen, item, onClose }) {
 
   const title = item?.shortName || item?.title || item?.name || "your download";
   const image = item?.heroImage || item?.image || item?.icon;
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    return lockModalScroll();
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) {
