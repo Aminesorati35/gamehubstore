@@ -15,8 +15,7 @@ import PlatformModal from "../components/PlatformModal";
 import DownloadLoadingModal from "../components/DownloadLoadingModal";
 import AccessPromptModal from "../components/AccessPromptModal";
 import DownloadBackdrop from "../components/DownloadBackdrop";
-
-import { openAdblueLocker } from "../utils/adblueLocker";
+import OffersModal from "../components/OffersModal";
 
 const Home = () => {
   // MODAL STATES
@@ -28,6 +27,8 @@ const Home = () => {
 
   const [showVerification, setShowVerification] =
     useState(false);
+
+  const [showOffers, setShowOffers] = useState(false);
 
   // SELECTED GAME / SCRIPT
   const [selectedItem, setSelectedItem] = useState(null);
@@ -47,6 +48,7 @@ const Home = () => {
   setShowPlatformModal(true);
   setShowLoading(false);
   setShowVerification(false);
+  setShowOffers(false);
 };
 
   // USER SELECTS ANDROID / IOS / PC
@@ -55,6 +57,7 @@ const Home = () => {
 
     setShowPlatformModal(false);
     setShowVerification(false);
+    setShowOffers(false);
     setShowLoading(true);
   };
 
@@ -63,6 +66,7 @@ const Home = () => {
   setShowPlatformModal(false);
   setShowLoading(false);
   setShowVerification(false);
+  setShowOffers(false);
 
   setSelectedItem(null);
   setSelectedPlatform("");
@@ -81,16 +85,9 @@ const Home = () => {
   const handleVerificationContinue = useCallback(async () => {
     if (!selectedItem) return;
 
-    // ADBLUEMEDIA
     if (selectedItem.isAdbluemedia === true) {
-      try {
-        await openAdblueLocker(selectedItem.adblueConfig);
-
-        setShowVerification(false);
-      } catch (error) {
-        console.error("AdBlueMedia error:", error);
-      }
-
+      setShowVerification(false);
+      setShowOffers(true);
       return;
     }
 
@@ -168,7 +165,8 @@ const Home = () => {
         isOpen={
           showPlatformModal ||
           showLoading ||
-          showVerification
+          showVerification ||
+          showOffers
         }
       />
 
@@ -208,6 +206,12 @@ const Home = () => {
   onClose={handleClose}
   onContinue={handleVerificationContinue}
 />
+
+      <OffersModal
+        isOpen={showOffers}
+        item={selectedItem}
+        onClose={handleClose}
+      />
 
       {/* FOOTER */}
       <Footer />
