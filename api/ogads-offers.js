@@ -9,14 +9,11 @@ export default async function handler(req, res) {
   try {
     const apiKey = process.env.OGADS_API_KEY;
 
-if (!apiKey) {
-  return res.status(500).json({
-    error: "OGAds API key is missing"
-  });
-}
-
     if (!apiKey) {
-      throw new Error("OGADS_API_KEY is missing");
+      return res.status(500).json({
+        success: false,
+        message: "OGAds API key is missing",
+      });
     }
 
     // Get the visitor's real IP from Vercel's forwarded header.

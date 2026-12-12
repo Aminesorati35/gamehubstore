@@ -64,7 +64,9 @@ export async function fetchOgadsOffers() {
 
   if (!response.ok || data.success === false) {
     throw new Error(
-      data.message || "Failed to fetch OGAds offers"
+      data.message ||
+      data.error ||
+      "Failed to fetch OGAds offers"
     );
   }
 
