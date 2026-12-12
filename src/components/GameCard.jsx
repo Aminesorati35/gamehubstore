@@ -30,9 +30,9 @@ const GameCard = ({ game, onDownloadClick }) => {
     : "bg-red-600/90 hover:bg-red-500 border-red-300/20 shadow-[0_8px_25px_rgba(220,38,38,0.28)]";
 
   return (
-    <div className="bg-white/[0.03] backdrop-blur-xl rounded-2xl overflow-hidden border border-white/[0.08] shadow-[0_16px_40px_rgba(0,0,0,0.28)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.4)] hover:bg-white/[0.05] hover:border-white/20 transition-all duration-300 cursor-pointer group flex flex-row items-center sm:items-stretch">
+    <div className="bg-white/[0.03] backdrop-blur-xl rounded-2xl overflow-hidden border border-white/[0.08] shadow-[0_16px_40px_rgba(0,0,0,0.28)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.4)] hover:bg-white/[0.05] hover:border-white/20 transition-all duration-300 cursor-pointer group flex flex-row items-stretch">
       {/* IMAGE */}
-      <div className="relative w-20 h-20 m-2 rounded-xl sm:m-0 sm:rounded-none sm:w-40 sm:h-auto md:w-48 sm:self-stretch flex-shrink-0 overflow-hidden">
+      <div className="relative w-28 min-h-full rounded-r-xl sm:rounded-none sm:w-44 md:w-52 flex-shrink-0 overflow-hidden">
         <img
           src={game.heroImage}
           alt={game.title}
