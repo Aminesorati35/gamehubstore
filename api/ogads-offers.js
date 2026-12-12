@@ -41,7 +41,7 @@ if (!apiKey) {
       user_agent: userAgent,
       lang,
       site,
-      ctype: "2",
+      ctype: "1",
       max: "2",
       min: "2",
     });
