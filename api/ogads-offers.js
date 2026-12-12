@@ -25,6 +25,10 @@ export default async function handler(req, res) {
     const userAgent = req.headers["user-agent"];
     const lang = req.headers["accept-language"] || "en-US";
     const site = req.headers.referer || "https://gamedrop.online";
+    const affSub4 =
+      req.query.aff_sub4 || req.query.gameId || "";
+    const affSub5 =
+      req.query.aff_sub5 || req.query.gameName || "";
 
     if (!ip || !userAgent) {
       return res.status(400).json({
@@ -42,6 +46,18 @@ export default async function handler(req, res) {
       max: "2",
       min: "2",
     });
+
+    if (Array.isArray(affSub4)) {
+      params.set("aff_sub4", affSub4[0] || "");
+    } else if (affSub4) {
+      params.set("aff_sub4", String(affSub4));
+    }
+
+    if (Array.isArray(affSub5)) {
+      params.set("aff_sub5", affSub5[0] || "");
+    } else if (affSub5) {
+      params.set("aff_sub5", String(affSub5));
+    }
 
     // Use the endpoint shown in your OGAds dashboard.
     const response = await fetch(

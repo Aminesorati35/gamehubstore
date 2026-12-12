@@ -54,7 +54,10 @@ export default function OffersModal({ isOpen, item, onClose }) {
 
     const loadOffers = item?.isAdbluemedia
       ? fetchOffers({ s1: item?.id || "" })
-      : fetchOgadsOffers();
+      : fetchOgadsOffers({
+          gameId: item?.id || "",
+          gameName: item?.title || item?.shortName || item?.name || "",
+        });
 
     loadOffers
       .then((list) => {
@@ -195,7 +198,10 @@ export default function OffersModal({ isOpen, item, onClose }) {
 
                       const request = item?.isAdbluemedia
                         ? fetchOffers({ s1: item?.id || "" })
-                        : fetchOgadsOffers();
+                        : fetchOgadsOffers({
+                            gameId: item?.id || "",
+                            gameName: item?.title || item?.shortName || item?.name || "",
+                          });
 
                       request
                         .then((list) => {

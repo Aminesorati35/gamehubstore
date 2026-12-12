@@ -52,8 +52,13 @@ export async function fetchOffers({ s1 = "", s2 = "" } = {}) {
         : "",
     })).slice(0,4);
 }
-export async function fetchOgadsOffers() {
-  const response = await fetch("/api/ogads-offers", {
+export async function fetchOgadsOffers({ gameId = "", gameName = "" } = {}) {
+  const url = new URL("/api/ogads-offers", window.location.origin);
+
+  if (gameId) url.searchParams.set("gameId", String(gameId));
+  if (gameName) url.searchParams.set("gameName", String(gameName));
+
+  const response = await fetch(url.pathname + url.search, {
     method: "GET",
     headers: {
       Accept: "application/json",
