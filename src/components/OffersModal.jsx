@@ -141,7 +141,7 @@ export default function OffersModal({ isOpen, item, onClose }) {
             </div>
 
             <div className="flex items-center gap-3 border-b border-red-900/30 bg-red-950/20 px-5 py-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-red-500/30 bg-red-900/30">
+              <div className="flex h-25 w-25 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-red-500/30 bg-red-900/30">
                 {image ? (
                   <img
                     src={image}
@@ -156,7 +156,7 @@ export default function OffersModal({ isOpen, item, onClose }) {
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-bold text-white">{title}</p>
                 <p className="mt-1 text-xs text-red-300">
-                  Complete one offer to continue
+                  Complete one offer below to Download Your Game.
                 </p>
               </div>
             </div>
