@@ -27,7 +27,7 @@ if (!apiKey) {
 
     const userAgent = req.headers["user-agent"];
     const lang = req.headers["accept-language"] || "en-US";
-    const site = req.headers.referer || "https://yourdomain.com";
+    const site = req.headers.referer || "https://gamedrop.online";
 
     if (!ip || !userAgent) {
       return res.status(400).json({
@@ -42,8 +42,8 @@ if (!apiKey) {
       lang,
       site,
       ctype: "2",
-      max: "10",
-      min: "1",
+      max: "2",
+      min: "2",
     });
 
     // Use the endpoint shown in your OGAds dashboard.

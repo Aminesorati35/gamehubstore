@@ -52,3 +52,61 @@ export async function fetchOffers({ s1 = "", s2 = "" } = {}) {
         : "",
     })).slice(0,4);
 }
+export async function fetchOgadsOffers() {
+  const response = await fetch("/api/ogads-offers", {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+    },
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || data.success === false) {
+    throw new Error(
+      data.message || "Failed to fetch OGAds offers"
+    );
+  }
+
+  const rawOffers = Array.isArray(data.offers)
+    ? data.offers
+    : [];
+
+  return rawOffers.map((offer, index) => ({
+    id: String(
+      offer.id || offer.offer_id || index
+    ),
+
+    name:
+      offer.name ||
+      offer.title ||
+      offer.offer_name ||
+      "Special Offer",
+
+    anchor:
+      offer.description ||
+      offer.adcopy ||
+      offer.ad_copy ||
+      "",
+
+    icon:
+      offer.image ||
+      offer.icon ||
+      offer.thumbnail ||
+      offer.image_url ||
+      "",
+
+    url:
+      offer.url ||
+      offer.link ||
+      offer.offer_url ||
+      offer.tracking_url ||
+      "",
+
+    impressionUrl: null,
+
+    payout: offer.payout || offer.amount || null,
+
+    network: "ogads",
+  })).filter((offer) => offer.url);
+}

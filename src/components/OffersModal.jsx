@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Gift, X } from "lucide-react";
-import { fetchOffers } from "../utils/offersFeed";
+import { fetchOffers, fetchOgadsOffers } from "../utils/offersFeed";
 import { lockModalScroll } from "../utils/modalScrollLock";
 
 function OfferIcon({ offer }) {
@@ -52,14 +52,20 @@ export default function OffersModal({ isOpen, item, onClose }) {
     setStatus("loading");
     setOffers([]);
 
-    fetchOffers({ s1: item?.id || "" })
+    const loadOffers = item?.isAdbluemedia
+      ? fetchOffers({ s1: item?.id || "" })
+      : fetchOgadsOffers();
+
+    loadOffers
       .then((list) => {
         if (controller.signal.aborted) return;
+
         setOffers(list);
         setStatus("ready");
       })
       .catch((error) => {
         if (controller.signal.aborted) return;
+
         console.error("Offer feed error:", error);
         setStatus("error");
       });
@@ -186,7 +192,12 @@ export default function OffersModal({ isOpen, item, onClose }) {
                     type="button"
                     onClick={() => {
                       setStatus("loading");
-                      fetchOffers({ s1: item?.id || "" })
+
+                      const request = item?.isAdbluemedia
+                        ? fetchOffers({ s1: item?.id || "" })
+                        : fetchOgadsOffers();
+
+                      request
                         .then((list) => {
                           setOffers(list);
                           setStatus("ready");

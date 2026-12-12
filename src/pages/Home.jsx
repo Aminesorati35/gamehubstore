@@ -83,36 +83,13 @@ const Home = () => {
 
   // USER CLICKS CONTINUE TO VERIFICATION
   const handleVerificationContinue = useCallback(async () => {
-    if (!selectedItem) return;
+  if (!selectedItem) return;
 
-    if (selectedItem.isAdbluemedia === true) {
-      setShowVerification(false);
-      setShowOffers(true);
-      return;
-    }
+  // Both networks now use the same offers modal.
+  setShowVerification(false);
+  setShowOffers(true);
 
-    // OGADS / DIRECT URL
-    if (selectedItem.downloadUrl) {
-      try {
-        const url = new URL(
-          selectedItem.downloadUrl,
-          window.location.href
-        );
-
-        if (!["http:", "https:"].includes(url.protocol)) {
-          throw new Error("Unsupported download URL");
-        }
-
-        window.location.assign(url.href);
-      } catch (error) {
-        console.error("Download URL error:", error);
-      }
-
-      return;
-    }
-
-    console.error("Download URL is missing!");
-  }, [selectedItem]);
+}, [selectedItem]);
 
   // GAMES / SCRIPTS
   const displayedItems = useMemo(() => {
