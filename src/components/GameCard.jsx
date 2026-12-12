@@ -42,7 +42,7 @@ const GameCard = ({ game, onDownloadClick }) => {
       </div>
 
       {/* GAME INFORMATION */}
-      <div className="flex-1 min-w-0 py-1.5 pr-2.5 pl-1 sm:p-4 flex flex-col justify-center">
+      <div className="flex-1 min-w-0 pl-2 py-1.5 pr-2.5 pl-1 sm:p-4 flex flex-col justify-center">
         <h3 className="text-sm leading-tight sm:text-base md:text-lg font-bold tracking-tight line-clamp-1">
           {game.shortName}
         </h3>
