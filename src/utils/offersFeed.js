@@ -1,8 +1,9 @@
 const FEED_URL =
   "https://dtvpp42hfuyb2.cloudfront.net/public/offers/feed.php";
+  
 
-const USER_ID = "783703";   
-const API_KEY = "7e858a7430d573266406c99f87838da4";
+const USER_ID = "781108";   
+const API_KEY = "c976b3a5519cc16abd24a47d298156b3";
 
 export function isSafeHttpUrl(value) {
   try {
