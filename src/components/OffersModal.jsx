@@ -126,7 +126,7 @@ export default function OffersModal({ isOpen, item, onClose }) {
                   </h2>
                 </div>
                 <p className="mt-1 text-xs leading-relaxed text-white/75">
-                  Complete one offer to continue with {title}.
+                  Complete one offer to download {title}.
                 </p>
               </div>
 
