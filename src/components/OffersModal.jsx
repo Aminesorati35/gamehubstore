@@ -240,7 +240,7 @@ export default function OffersModal({ isOpen, item, onClose }) {
                     transition={{ duration: 0.18, ease: "easeOut" }}
                     className="rounded-2xl border border-white/[0.07] bg-white/[0.035] p-4"
                   >
-                    <div className="mb-4 flex justify-start">
+                    <div className="mb-6 flex justify-start">
                       <button
                         type="button"
                         onClick={() => setSelectedOffer(null)}
