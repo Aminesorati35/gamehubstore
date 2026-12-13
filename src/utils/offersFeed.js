@@ -94,10 +94,15 @@ export async function fetchOgadsOffers({ gameId = "", gameName = "" } = {}) {
       "Special Offer",
 
     anchor:
-      offer.description ||
-      offer.adcopy ||
-      offer.ad_copy ||
-      "",
+      typeof offer.adcopy === "string" && offer.adcopy.trim()
+        ? offer.adcopy.trim()
+        : typeof offer.ad_copy === "string" && offer.ad_copy.trim()
+          ? offer.ad_copy.trim()
+          : typeof offer.adCopy === "string" && offer.adCopy.trim()
+            ? offer.adCopy.trim()
+            : typeof offer.description === "string"
+              ? offer.description.trim()
+              : "",
 
     icon:
       offer.image ||
