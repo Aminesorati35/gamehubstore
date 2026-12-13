@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Gift, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Gift, X } from "lucide-react";
 import { fetchOffers, fetchOgadsOffers } from "../utils/offersFeed";
 import { lockModalScroll } from "../utils/modalScrollLock";
 
@@ -30,6 +30,7 @@ export default function OffersModal({ isOpen, item, onClose }) {
   const [offers, setOffers] = useState([]);
   const [status, setStatus] = useState("idle");
   const [openingId, setOpeningId] = useState(null);
+  const [selectedOffer, setSelectedOffer] = useState(null);
   const seenImpressions = useRef(new Set());
 
   const title = item?.shortName || item?.title || item?.name || "your download";
@@ -45,12 +46,14 @@ export default function OffersModal({ isOpen, item, onClose }) {
       setOffers([]);
       setStatus("idle");
       setOpeningId(null);
+      setSelectedOffer(null);
       return undefined;
     }
 
     const controller = new AbortController();
     setStatus("loading");
     setOffers([]);
+    setSelectedOffer(null);
 
     const loadOffers = item?.isAdbluemedia
       ? fetchOffers({ s1: item?.id || "" })
@@ -227,40 +230,116 @@ export default function OffersModal({ isOpen, item, onClose }) {
               )}
 
               {status === "ready" && offers.length > 0 && (
-                <ul className="space-y-2.5">
-                  {offers.map((offer) => (
-                    <li
-                      key={offer.id}
-                      className="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.035] p-3"
-                    >
-                      <OfferIcon offer={offer} />
+                <AnimatePresence mode="wait" initial={false}>
+                  {selectedOffer ? (
+                  <motion.div
+                    key={`offer-${selectedOffer.id}`}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.18, ease: "easeOut" }}
+                    className="rounded-2xl border border-white/[0.07] bg-white/[0.035] p-4"
+                  >
+                    <div className="mb-4 flex justify-start">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedOffer(null)}
+                        className="inline-flex items-center gap-2 rounded-full border border-red-400/30 bg-red-950/40 px-3.5 py-2 text-xs font-bold uppercase tracking-wide text-red-200 shadow-[0_4px_14px_rgba(127,29,29,0.18)] transition hover:border-red-300/60 hover:bg-red-900/50 hover:text-white active:scale-[0.97]"
+                      >
+                        <ArrowLeft size={14} />
+                        Back to offers
+                      </button>
+                    </div>
 
+                    <div className="flex items-start gap-3">
+                      <OfferIcon offer={selectedOffer} />
                       <div className="min-w-0 flex-1">
-                        <p className="line-clamp-2 text-sm font-bold leading-snug text-white">
-                          {offer.name}
+                        <p className="text-base font-bold leading-snug text-white">
+                          {selectedOffer.name}
                         </p>
-                        {offer.anchor && offer.anchor !== offer.name && (
-                          <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-white/45">
-                            {offer.anchor}
+                        {selectedOffer.anchor && selectedOffer.anchor !== selectedOffer.name && (
+                          <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-white/65">
+                            {selectedOffer.anchor}
                           </p>
                         )}
                       </div>
+                    </div>
 
-                      <a
-                        href={offer.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => {
-                          console.log("Opening offer:", offer.url);
-                        }}
-                        className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-xl bg-gradient-to-r from-red-600 to-red-700 px-3 py-2.5 text-[11px] font-black uppercase tracking-wide text-white shadow-[0_6px_18px_rgba(220,38,38,0.3)] transition hover:from-red-500 hover:to-red-600 active:scale-[0.98]"
+                    <motion.button
+                      type="button"
+                      onClick={() => handleContinue(selectedOffer)}
+                      disabled={openingId === selectedOffer.id}
+                      animate={openingId === selectedOffer.id ? undefined : {
+                        scale: [1, 1.025, 1],
+                        boxShadow: [
+                          "0 6px 18px rgba(220,38,38,0.30)",
+                          "0 10px 28px rgba(220,38,38,0.55)",
+                          "0 6px 18px rgba(220,38,38,0.30)",
+                        ],
+                      }}
+                      transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+                      whileTap={{ scale: 0.96 }}
+                      className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-red-700 px-4 py-3 text-sm font-black uppercase tracking-wide text-white shadow-[0_6px_18px_rgba(220,38,38,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 disabled:cursor-wait disabled:opacity-70"
+                    >
+                      {openingId === selectedOffer.id ? "Opening..." : "Continue"}
+                      <ArrowRight size={15} />
+                    </motion.button>
+                  </motion.div>
+                  ) : (
+                  <motion.ul
+                    key="offers-list"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.18, ease: "easeOut" }}
+                    className="space-y-2.5"
+                  >
+                    {offers.map((offer, offerIndex) => (
+                      <li
+                        key={offer.id}
+                        className="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.035] p-3"
                       >
-                        Continue
-                        <ArrowRight size={13} />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                        <OfferIcon offer={offer} />
+
+                        <div className="min-w-0 flex-1">
+                          <p className="line-clamp-2 text-sm font-bold leading-snug text-white">
+                            {offer.name}
+                          </p>
+                          {offer.anchor && offer.anchor !== offer.name && (
+                            <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-white/45">
+                              {offer.anchor}
+                            </p>
+                          )}
+                        </div>
+
+                        <motion.button
+                          type="button"
+                          onClick={() => setSelectedOffer(offer)}
+                          animate={{
+                            scale: [1, 1.06, 1],
+                            boxShadow: [
+                              "0 6px 18px rgba(220,38,38,0.30)",
+                              "0 9px 24px rgba(220,38,38,0.55)",
+                              "0 6px 18px rgba(220,38,38,0.30)",
+                            ],
+                          }}
+                          transition={{
+                            duration: 1.35,
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                            delay: offerIndex * 0.12,
+                          }}
+                          whileTap={{ scale: 0.94 }}
+                          className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-xl bg-gradient-to-r from-red-600 to-red-700 px-3 py-2.5 text-[11px] font-black uppercase tracking-wide text-white shadow-[0_6px_18px_rgba(220,38,38,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+                        >
+                          Continue
+                          <ArrowRight size={13} />
+                        </motion.button>
+                      </li>
+                    ))}
+                  </motion.ul>
+                  )}
+                </AnimatePresence>
               )}
             </div>
           </motion.div>

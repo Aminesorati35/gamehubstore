@@ -18,9 +18,22 @@ export default async function handler(req, res) {
 
     // Get the visitor's real IP from Vercel's forwarded header.
     const forwardedFor = req.headers["x-forwarded-for"];
-    const ip = forwardedFor
+    const forwardedIp = forwardedFor
       ? forwardedFor.split(",")[0].trim()
-      : req.socket?.remoteAddress;
+      : "";
+    const socketIp = req.socket?.remoteAddress || "";
+    const detectedIp = forwardedIp || socketIp;
+    const isLocalIp =
+      !detectedIp ||
+      detectedIp === "::1" ||
+      detectedIp === "127.0.0.1" ||
+      detectedIp.startsWith("::ffff:127.") ||
+      detectedIp.startsWith("10.") ||
+      detectedIp.startsWith("192.168.") ||
+      detectedIp.startsWith("172.");
+    const ip = isLocalIp
+      ? process.env.OGADS_TEST_IP || "1.1.1.1"
+      : detectedIp;
 
     const userAgent = req.headers["user-agent"];
     const lang = req.headers["accept-language"] || "en-US";
