@@ -76,7 +76,7 @@ export const games = [
   // 🔒 KEEP LOCKER (EDIT IF NEEDED)
   downloadUrl: "https://gamedrop.store/cl/i/j74kpk",
   lockerId: "j74kpk",
-  isAdbluemedia: true,
+  // isAdbluemedia: true,
   // 🖼️ HERO IMAGE
   heroImage: "https://shorturl.at/VxTPc",
 },
