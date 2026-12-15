@@ -91,6 +91,29 @@ export default function OffersModal({ isOpen, item, onClose }) {
     });
   }, [offers]);
 
+  useEffect(() => {
+    const resetOfferNavigationState = () => {
+      setOpeningId(null);
+      setSelectedOffer(null);
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        resetOfferNavigationState();
+      }
+    };
+
+    window.addEventListener("pageshow", resetOfferNavigationState);
+    window.addEventListener("pagehide", resetOfferNavigationState);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      window.removeEventListener("pageshow", resetOfferNavigationState);
+      window.removeEventListener("pagehide", resetOfferNavigationState);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, []);
+
   const handleContinue = (offer) => {
     if (openingId) return;
 
@@ -297,7 +320,8 @@ export default function OffersModal({ isOpen, item, onClose }) {
                     {offers.map((offer, offerIndex) => (
                       <li
                         key={offer.id}
-                        className="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.035] p-3"
+                        onClick={() => setSelectedOffer(offer)}
+                        className="flex cursor-pointer items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.035] p-3 transition hover:border-red-500/25 hover:bg-white/[0.055]"
                       >
                         <OfferIcon offer={offer} />
 
